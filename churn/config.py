@@ -38,3 +38,19 @@ class Economics:
     save_rate: float = 0.30         # share of would-be churners the offer keeps
     gross_margin: float = 0.50      # share of spend that is margin
     horizon_months: int = 12        # months of margin kept when a customer is saved
+
+
+# ── Phase 3: segmentation, lifetime value, retention offers ────────────────
+SEGMENT_MODEL_PATH = MODEL_DIR / "segments.joblib"
+PLAN_CSV = ROOT / "data" / "processed" / "retention_plan.csv"
+RETENTION_JSON = REPORT_DIR / "retention.json"
+RETENTION_MD = REPORT_DIR / "retention_report.md"
+
+
+@dataclass(frozen=True)
+class Lifetime:
+    """ASSUMPTIONS for customer lifetime value."""
+    months: int = 36
+    monthly_discount: float = 0.01
+    high_value_quantile: float = 0.75
+    high_risk_probability: float = 0.25

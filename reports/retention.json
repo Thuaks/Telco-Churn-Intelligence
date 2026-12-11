@@ -1,0 +1,170 @@
+{
+  "segment_selection": [
+    {
+      "k": 3,
+      "silhouette": 0.20101365404556595,
+      "stability": 0.9897810951255187
+    },
+    {
+      "k": 4,
+      "silhouette": 0.15759014106434469,
+      "stability": 1.0
+    },
+    {
+      "k": 5,
+      "silhouette": 0.1457144678338084,
+      "stability": 0.8370289059225748
+    },
+    {
+      "k": 6,
+      "silhouette": 0.1378895038407935,
+      "stability": 0.9961274612579202
+    },
+    {
+      "k": 7,
+      "silhouette": 0.14229767207142277,
+      "stability": 0.9981188272755295
+    }
+  ],
+  "segments": [
+    {
+      "segment": "Low spend, light data",
+      "customers": 10960,
+      "churn_risk": 0.17472902203484977,
+      "actual_churn": 0.17472627737226276,
+      "median_spend": 515.0,
+      "median_tenure": 33.0,
+      "median_clv": 3827.969334545932
+    },
+    {
+      "segment": "Frequent top-ups, app users",
+      "customers": 6070,
+      "churn_risk": 0.13258289535033618,
+      "actual_churn": 0.13327841845140032,
+      "median_spend": 822.0,
+      "median_tenure": 34.0,
+      "median_clv": 7097.342331438087
+    },
+    {
+      "segment": "High spend, heavy data",
+      "customers": 2970,
+      "churn_risk": 0.025753076543317325,
+      "actual_churn": 0.022895622895622896,
+      "median_spend": 3417.0,
+      "median_tenure": 34.0,
+      "median_clv": 46086.51232598683
+    }
+  ],
+  "priority_groups": [
+    {
+      "priority_group": "At risk",
+      "customers": 3352,
+      "value_at_risk_kes": 21937790.0,
+      "offers_sent": 3222
+    },
+    {
+      "priority_group": "Keep close",
+      "customers": 4850,
+      "value_at_risk_kes": 30287313.0,
+      "offers_sent": 1497
+    },
+    {
+      "priority_group": "Maintain",
+      "customers": 11640,
+      "value_at_risk_kes": 40451831.0,
+      "offers_sent": 3190
+    },
+    {
+      "priority_group": "Protect now",
+      "customers": 158,
+      "value_at_risk_kes": 2665508.0,
+      "offers_sent": 158
+    }
+  ],
+  "offer_mix": [
+    {
+      "offer": "Airtime top-up bonus",
+      "customers": 5291,
+      "cost_kes": 529100.0,
+      "expected_net_kes": 641256.0081
+    },
+    {
+      "offer": "Triple Bonga points",
+      "customers": 1177,
+      "cost_kes": 70620.0,
+      "expected_net_kes": 92912.1297
+    },
+    {
+      "offer": "Data bundle boost",
+      "customers": 1064,
+      "cost_kes": 159600.0,
+      "expected_net_kes": 210357.6843
+    },
+    {
+      "offer": "Okoa Jahazi fee waiver",
+      "customers": 387,
+      "cost_kes": 19350.0,
+      "expected_net_kes": 5497.7
+    },
+    {
+      "offer": "Network quality callback",
+      "customers": 111,
+      "cost_kes": 27750.0,
+      "expected_net_kes": 20278.9423
+    },
+    {
+      "offer": "Home Fibre speed upgrade",
+      "customers": 20,
+      "cost_kes": 8979.4,
+      "expected_net_kes": 5961.39
+    },
+    {
+      "offer": "Loyalty bill discount",
+      "customers": 17,
+      "cost_kes": 6524.900000000001,
+      "expected_net_kes": 6942.2405
+    }
+  ],
+  "test_strategies": [
+    {
+      "strategy": "Best single offer (Airtime top-up bonus)",
+      "contacted": 1356,
+      "cost_kes": 135600.0,
+      "net_value_kes": 176601.57030593907
+    },
+    {
+      "strategy": "Recommender, no reason-matching",
+      "contacted": 1655,
+      "cost_kes": 146474.55,
+      "net_value_kes": 221282.49000000005
+    },
+    {
+      "strategy": "Recommender",
+      "contacted": 1635,
+      "cost_kes": 168359.65000000002,
+      "net_value_kes": 255755.69998871651
+    }
+  ],
+  "budgets": [
+    {
+      "budget_kes": 82192,
+      "contacted": 832,
+      "expected_net_kes": 349088
+    },
+    {
+      "budget_kes": 205481,
+      "contacted": 1985,
+      "expected_net_kes": 609716
+    },
+    {
+      "budget_kes": 410962,
+      "contacted": 3910,
+      "expected_net_kes": 842349
+    },
+    {
+      "budget_kes": 821924,
+      "contacted": 8067,
+      "expected_net_kes": 983206
+    }
+  ]
+}
