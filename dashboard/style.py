@@ -49,10 +49,10 @@ def brand():
     """Signal bars with the last one slipping away: a subscriber about to leave."""
     bars = "".join(f'<span style="height:{h}px"></span>' for h in (10, 16, 22, 28, 34))
     st.sidebar.markdown(f'<div class="brand"><div class="bars">{bars}</div>'
-                        '<b>Churn</b><i>Intelligence</i></div>', unsafe_allow_html=True)
+                        '<small style="display:block;font-size:1.25rem;font-weight:600;letter-spacing:.4em;margin-bottom:.3rem">TELCO</small><b>Churn</b><i>Intelligence</i></div>', unsafe_allow_html=True)
 
 
 def hero(title: str, subtitle: str):
     """Only ever called with fixed text, never user input."""
-    st.markdown(f'<div class="hero"><small>CHURN INTELLIGENCE</small><h1>{title}</h1><p>{subtitle}</p></div>',
+    st.markdown(f'<div class="hero"><small>TELCO CHURN INTELLIGENCE</small><h1>{title}</h1><p>{subtitle}</p></div>',
                 unsafe_allow_html=True)
