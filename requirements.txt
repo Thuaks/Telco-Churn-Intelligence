@@ -1,5 +1,8 @@
-# Phase 1 only — each later phase adds its own pins.
-# Versions match the combination proven on Streamlit Cloud + Python 3.11.
+# Each phase adds its own pins. Python 3.11.
 numpy==1.26.4
 pandas==2.2.0
 scikit-learn==1.4.2
+scipy==1.12.0
+joblib==1.4.2
+xgboost==2.0.3
+shap==0.45.1

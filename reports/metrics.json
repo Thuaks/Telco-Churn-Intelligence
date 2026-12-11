@@ -1,0 +1,299 @@
+{
+  "selected_model": "Hist gradient boosting",
+  "params": {
+    "model__min_samples_leaf": 20,
+    "model__max_leaf_nodes": 7,
+    "model__max_iter": 400,
+    "model__learning_rate": 0.02
+  },
+  "cv_mean": {
+    "Hist gradient boosting": {
+      "roc_auc": 0.8296033478873369,
+      "pr_auc": 0.4934217774318031,
+      "brier": 0.09359965845630948
+    },
+    "Logistic regression": {
+      "roc_auc": 0.8166341061834953,
+      "pr_auc": 0.4628971992980592,
+      "brier": 0.09609028316584897
+    },
+    "Random forest": {
+      "roc_auc": 0.8239358106849635,
+      "pr_auc": 0.47928570161613776,
+      "brier": 0.09693981770844688
+    },
+    "XGBoost": {
+      "roc_auc": 0.8302377183967182,
+      "pr_auc": 0.4950035622481696,
+      "brier": 0.09356635781498678
+    }
+  },
+  "test": {
+    "roc_auc": 0.8242030244148293,
+    "pr_auc": 0.5005196728313484,
+    "brier": 0.09326647208135298,
+    "base_rate": 0.1395
+  },
+  "without_hard_to_observe": {
+    "roc_auc": 0.7808257470739836,
+    "pr_auc": 0.4181067158905645
+  },
+  "global_threshold": 0.17,
+  "economics": {
+    "offer_cost_kes": 200.0,
+    "save_rate": 0.3,
+    "gross_margin": 0.5,
+    "horizon_months": 12
+  },
+  "policies": [
+    {
+      "policy": "Contact nobody",
+      "contacted": 0,
+      "churners_reached": 0,
+      "recall": 0.0,
+      "precision": 0.0,
+      "cost_kes": 0.0,
+      "net_value_kes": 0.0
+    },
+    {
+      "policy": "Contact everyone",
+      "contacted": 4000,
+      "churners_reached": 558,
+      "recall": 1.0,
+      "precision": 0.1395,
+      "cost_kes": 800000.0,
+      "net_value_kes": -46071.80000000005
+    },
+    {
+      "policy": "Probability >= 0.50",
+      "contacted": 149,
+      "churners_reached": 112,
+      "recall": 0.2007168458781362,
+      "precision": 0.7516778523489933,
+      "cost_kes": 29800.0,
+      "net_value_kes": 71370.79999999999
+    },
+    {
+      "policy": "Best single threshold (0.17)",
+      "contacted": 1135,
+      "churners_reached": 390,
+      "recall": 0.6989247311827957,
+      "precision": 0.3436123348017621,
+      "cost_kes": 227000.0,
+      "net_value_kes": 179474.19999999995
+    },
+    {
+      "policy": "Per-customer break-even",
+      "contacted": 1138,
+      "churners_reached": 367,
+      "recall": 0.6577060931899642,
+      "precision": 0.3224956063268893,
+      "cost_kes": 227600.0,
+      "net_value_kes": 323662.6
+    }
+  ],
+  "importance": [
+    {
+      "feature": "dual_sim",
+      "mean_abs_shap": 0.4606483543239857
+    },
+    {
+      "feature": "competitor_promo_exposure",
+      "mean_abs_shap": 0.37802786571634195
+    },
+    {
+      "feature": "spend_change_pct_3m",
+      "mean_abs_shap": 0.30294736357951285
+    },
+    {
+      "feature": "tenure_months",
+      "mean_abs_shap": 0.30262118603985255
+    },
+    {
+      "feature": "plan_type",
+      "mean_abs_shap": 0.29074933450464663
+    },
+    {
+      "feature": "days_since_last_activity",
+      "mean_abs_shap": 0.23657714417232256
+    },
+    {
+      "feature": "offers_accepted_90d",
+      "mean_abs_shap": 0.19341141408973744
+    },
+    {
+      "feature": "dropped_call_rate_pct",
+      "mean_abs_shap": 0.1911330901067615
+    },
+    {
+      "feature": "monthly_spend_kes",
+      "mean_abs_shap": 0.14387339948679095
+    },
+    {
+      "feature": "okoa_jahazi_uses_90d",
+      "mean_abs_shap": 0.10372918476978296
+    },
+    {
+      "feature": "mpesa_txn_30d",
+      "mean_abs_shap": 0.09477894530512904
+    },
+    {
+      "feature": "support_calls_90d",
+      "mean_abs_shap": 0.06357055833733226
+    },
+    {
+      "feature": "data_gb",
+      "mean_abs_shap": 0.042815293011466214
+    },
+    {
+      "feature": "age",
+      "mean_abs_shap": 0.02844259411950618
+    },
+    {
+      "feature": "mpesa_value_30d_kes",
+      "mean_abs_shap": 0.018842880363008914
+    },
+    {
+      "feature": "region",
+      "mean_abs_shap": 0.00949372825684778
+    },
+    {
+      "feature": "voice_minutes",
+      "mean_abs_shap": 0.006545342015841534
+    },
+    {
+      "feature": "offers_received_90d",
+      "mean_abs_shap": 0.0029257806926996288
+    },
+    {
+      "feature": "topups_30d",
+      "mean_abs_shap": 0.0013829090568442156
+    },
+    {
+      "feature": "app_logins_30d",
+      "mean_abs_shap": 0.0012144985405638056
+    },
+    {
+      "feature": "handset",
+      "mean_abs_shap": 0.0
+    }
+  ],
+  "calibration": [
+    {
+      "decile": 1,
+      "predicted": 0.011059029500068828,
+      "actual": 0.005,
+      "customers": 400
+    },
+    {
+      "decile": 2,
+      "predicted": 0.02322631448425467,
+      "actual": 0.01,
+      "customers": 400
+    },
+    {
+      "decile": 3,
+      "predicted": 0.037442938146199284,
+      "actual": 0.0375,
+      "customers": 400
+    },
+    {
+      "decile": 4,
+      "predicted": 0.05403044169338096,
+      "actual": 0.05,
+      "customers": 400
+    },
+    {
+      "decile": 5,
+      "predicted": 0.07442343275038382,
+      "actual": 0.085,
+      "customers": 400
+    },
+    {
+      "decile": 6,
+      "predicted": 0.10005549544638534,
+      "actual": 0.095,
+      "customers": 400
+    },
+    {
+      "decile": 7,
+      "predicted": 0.137810172254776,
+      "actual": 0.1175,
+      "customers": 400
+    },
+    {
+      "decile": 8,
+      "predicted": 0.18989407991551166,
+      "actual": 0.19,
+      "customers": 400
+    },
+    {
+      "decile": 9,
+      "predicted": 0.27971154776700086,
+      "actual": 0.275,
+      "customers": 400
+    },
+    {
+      "decile": 10,
+      "predicted": 0.4975077938563398,
+      "actual": 0.53,
+      "customers": 400
+    }
+  ],
+  "sensitivity": [
+    {
+      "save_rate": 0.15,
+      "offer_cost_kes": 100,
+      "contacted": 1138,
+      "net_value_kes": 161831
+    },
+    {
+      "save_rate": 0.15,
+      "offer_cost_kes": 200,
+      "contacted": 368,
+      "net_value_kes": 80080
+    },
+    {
+      "save_rate": 0.15,
+      "offer_cost_kes": 400,
+      "contacted": 54,
+      "net_value_kes": 19876
+    },
+    {
+      "save_rate": 0.3,
+      "offer_cost_kes": 100,
+      "contacted": 2212,
+      "net_value_kes": 466803
+    },
+    {
+      "save_rate": 0.3,
+      "offer_cost_kes": 200,
+      "contacted": 1138,
+      "net_value_kes": 323663
+    },
+    {
+      "save_rate": 0.3,
+      "offer_cost_kes": 400,
+      "contacted": 368,
+      "net_value_kes": 160159
+    },
+    {
+      "save_rate": 0.45,
+      "offer_cost_kes": 100,
+      "contacted": 2854,
+      "net_value_kes": 792175
+    },
+    {
+      "save_rate": 0.45,
+      "offer_cost_kes": 200,
+      "contacted": 1775,
+      "net_value_kes": 606019
+    },
+    {
+      "save_rate": 0.45,
+      "offer_cost_kes": 400,
+      "contacted": 741,
+      "net_value_kes": 383060
+    }
+  ]
+}
