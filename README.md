@@ -12,8 +12,8 @@
 | 2 | Churn models, cross-validated comparison, SHAP explanations, cost-based thresholds | Done |
 | 3 | Customer segmentation, lifetime value, retention-offer recommender | Done |
 | 4 | FastAPI scoring service, with mock SMS for retention messages | Done |
-| 5 | Interactive Streamlit dashboard | Next |
-| 6 | Deployment | Planned |
+| 5 | Interactive Streamlit dashboard | Done |
+| 6 | Deployment | Next |
 
 ## Run it
 
@@ -29,6 +29,7 @@ python scripts/build_retention.py   # segments, lifetime value, offers
 python scripts/validate_retention.py
 pytest                              # API tests
 uvicorn api.main:app --reload       # http://127.0.0.1:8000/docs
+streamlit run dashboard/app.py
 ```
 
 ## Models
