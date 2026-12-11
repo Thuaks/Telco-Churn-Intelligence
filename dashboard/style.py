@@ -9,7 +9,7 @@ pio.templates["telco"] = go.layout.Template(layout=dict(
     font=dict(family="Plus Jakarta Sans, sans-serif", color="#E8EDEA"),
     colorway=[GREEN, AMBER, RED, MIST],
     paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-    xaxis=dict(gridcolor="#243639", zeroline=False),
+    xaxis=dict(gridcolor="#243639", zeroline=False, automargin=True),
     yaxis=dict(gridcolor="#243639", zeroline=False, automargin=True)))
 pio.templates.default = "telco"
 
@@ -24,7 +24,8 @@ html, body, .stApp, h1, h2, h3 {font-family:'Plus Jakarta Sans',sans-serif;}
 [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) p {color:#E8EDEA;font-weight:600;}
 [data-testid="stMetric"] {background:#162426;border:1px solid #243639;border-top:2px solid #C9A86A;
   border-radius:14px;padding:1rem 1.2rem;}
-[data-testid="stMetricValue"] {font-weight:800;}
+[data-testid="stMetricValue"] {font-weight:800;font-size:1.7rem;}
+[data-testid="stMetricValue"] > div {white-space:normal;overflow:visible;}
 .hero {background:linear-gradient(120deg,#1A2E30,#132224);border:1px solid #243639;border-radius:18px;
   padding:1.6rem 2rem;margin-bottom:1.2rem;}
 .hero h1 {color:#F2F0E9;font-family:'Fraunces',Georgia,serif;font-size:2.1rem;font-weight:600;margin:0;padding:0;}

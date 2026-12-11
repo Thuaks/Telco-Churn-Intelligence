@@ -29,7 +29,7 @@ def load():
 
 
 def show(fig, height=320):
-    fig.update_layout(height=height, margin=dict(l=10, r=10, t=40, b=10),
+    fig.update_layout(height=height, margin=dict(l=30, r=35, t=50, b=20),
                       paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
     with st.container(border=True):
         st.plotly_chart(fig, use_container_width=True, theme=None)
@@ -39,14 +39,16 @@ def verdict(r: dict):
     """The signature view: churn risk against this customer's own break-even line."""
     p, line = r["churn_probability"] * 100, r["break_even_probability"] * 100
     show(go.Figure(go.Indicator(
-        mode="gauge+number", value=p, number={"suffix": "%"},
+        mode="gauge", value=p,
         title={"text": f"90-day churn risk (offer pays off near {line:.0f}%)"},
         gauge={"axis": {"range": [0, 100]}, "bar": {"color": RED if p > line else GREEN},
                "bgcolor": PANEL,
-               "threshold": {"line": {"color": AMBER, "width": 5}, "value": line}})), 260)
+               "threshold": {"line": {"color": AMBER, "width": 5}, "value": line}}))
+         .add_annotation(text=f"<b>{p:.1f}%</b>", x=0.5, y=0.18, showarrow=False,
+                         font={"size": 40}), 280)
     a, b, c = st.columns(3)
-    a.metric("Lifetime value", f"KES {r['clv_kes']:,}")
-    b.metric("Value at risk", f"KES {r['value_at_risk_kes']:,}")
+    a.metric("Lifetime value (KES)", f"{r['clv_kes']:,}")
+    b.metric("Value at risk (KES)", f"{r['value_at_risk_kes']:,}")
     c.metric("Priority", r["priority_group"])
     st.write(f"**Segment:** {r['segment']}")
     st.write("**Pushing risk up:** " + ("; ".join(r["reasons"]) or "nothing notable"))
@@ -198,7 +200,14 @@ def model(svc, metrics):
         top = max(cal.predicted.max(), cal.actual.max())
         fig.add_shape(type="line", x0=0, y0=0, x1=top, y1=top, line={"dash": "dot"})
         show(fig, 400)
-    st.dataframe(pd.DataFrame(metrics["policies"]), hide_index=True, use_container_width=True)
+    table = pd.DataFrame(metrics["policies"])
+    table[["recall", "precision"]] *= 100
+    percent = st.column_config.NumberColumn
+    st.dataframe(table, hide_index=True, use_container_width=True, column_config={
+        "policy": "Policy", "contacted": "Contacted", "churners_reached": "Churners reached",
+        "recall": percent("Recall", format="%.0f%%"),
+        "precision": percent("Precision", format="%.0f%%"),
+        "cost_kes": "Cost (KES)", "net_value_kes": "Net value (KES)"})
     st.caption("Net value by contact policy on the test set, under one KES 200 offer.")
 
 
