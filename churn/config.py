@@ -54,3 +54,7 @@ class Lifetime:
     monthly_discount: float = 0.01
     high_value_quantile: float = 0.75
     high_risk_probability: float = 0.25
+
+
+# ── Phase 4: API and mock SMS ──────────────────────────────────────────────
+SMS_DB = ROOT / "logs" / "sms.db"   # override with the SMS_DB environment variable
