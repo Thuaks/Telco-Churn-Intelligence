@@ -67,7 +67,7 @@ def overview(svc, metrics):
     a, b, c, d = st.columns(4)
     a.metric("Customers", f"{len(df):,}")
     b.metric("Average churn risk", f"{df.churn_probability.mean():.1%}")
-    c.metric("Value at risk", f"KES {df.value_at_risk_kes.sum() / 1e6:,.1f}M")
+    c.metric("Value at risk (KES)", f"{df.value_at_risk_kes.sum() / 1e6:,.1f}M")
     d.metric("Worth contacting", f"{(df.offer != 'No offer').sum():,}")
     left, right = st.columns(2)
     with left:
@@ -113,6 +113,9 @@ def explorer(svc, metrics):
     picked = st.dataframe(
         rows[["customer_id", "segment", "churn_probability", "value_at_risk_kes", "offer"]],
         hide_index=True, use_container_width=True, height=240,
+        column_config={"customer_id": "Customer", "segment": "Segment", "offer": "Offer",
+                       "churn_probability": st.column_config.NumberColumn("Churn risk", format="%.2f"),
+                       "value_at_risk_kes": "Value at risk (KES)"},
         on_select="rerun", selection_mode="single-row")
     chosen = picked.selection.rows
     cid = rows.customer_id.iloc[chosen[0] if chosen and chosen[0] < len(rows) else 0]

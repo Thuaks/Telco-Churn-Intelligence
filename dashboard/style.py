@@ -10,7 +10,7 @@ pio.templates["telco"] = go.layout.Template(layout=dict(
     colorway=[GREEN, AMBER, RED, MIST],
     paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
     xaxis=dict(gridcolor="#243639", zeroline=False),
-    yaxis=dict(gridcolor="#243639", zeroline=False)))
+    yaxis=dict(gridcolor="#243639", zeroline=False, automargin=True)))
 pio.templates.default = "telco"
 
 CSS = """<style>
